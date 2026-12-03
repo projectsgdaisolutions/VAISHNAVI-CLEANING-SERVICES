@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
@@ -31,15 +30,12 @@ const pageUrl = (path: string) =>
     ? BASE_URL
     : `${BASE_URL}${path.replace(/^\/+/, '')}`;
 
-const PHONE = '8007947113'; // Existing contact number — retained
-const PHONE_SECOND = '7378751692'; // Additional WhatsApp contact
-const PHONE_THIRD = '9503105992'; // Additional WhatsApp contact — Vilas Chavan
+// Contact numbers
+const PHONE = '8007947113';
+const PHONE_THIRD = '9503105992';
 
+// WhatsApp links
 const WHATSAPP = `https://wa.me/91${PHONE}?text=${encodeURIComponent(
-  'Hello Vaishnavi Glass Cleaning Service, I would like to enquire about your cleaning services.'
-)}`;
-
-const WHATSAPP_SECOND = `https://wa.me/91${PHONE_SECOND}?text=${encodeURIComponent(
   'Hello Vaishnavi Glass Cleaning Service, I would like to enquire about your cleaning services.'
 )}`;
 
@@ -83,6 +79,26 @@ const services = [
 ];
 
 const gallery = [
+  [
+    'Sofa Cleaning Service',
+    asset('/sofa-cleaning-service.webp')
+  ],
+  [
+    'Gym Cleaning Service',
+    asset('/gym-cleaning-service.webp')
+  ],
+  [
+    'Balcony Glass Cleaning',
+    asset('/balcony-glass-cleaning.webp')
+  ],
+  [
+    'High-Rise Glass Cleaning',
+    asset('/high-rise-glass-cleaning.jpeg')
+  ],
+  [
+    'Our Google Business Profile',
+    asset('/google-business-profile.webp')
+  ],
   ['Windows cleaning', asset('/about-premium.jpg')],
   ['Bathroom cleaning', asset('/washing-machine-before-after.jpg')],
   ['Washing machine cleaning', asset('/washing-machine-before.jpg')],
@@ -121,7 +137,7 @@ function App() {
   const [service, setService] = useState('Windows Cleaning');
   const [date, setDate] = useState('');
   const [details, setDetails] = useState('');
-  const [contactNumber, setContactNumber] = useState(PHONE_SECOND);
+  const [contactNumber, setContactNumber] = useState(PHONE);
 
   // Handle both normal paths and GitHub Pages 404.html redirects.
   const normalizedBase = BASE_URL.replace(/\/+$/, '');
@@ -200,7 +216,7 @@ function App() {
     about: asset('/car-cleaning-generated.jpg'),
     services:
       'https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1800&q=90',
-    gallery: asset('/about-premium.jpg'),
+    gallery: asset('/high-rise-glass-cleaning.jpeg'),
     contact: asset('/about-premium.jpg')
   }[page];
 
@@ -363,10 +379,11 @@ function App() {
 
             <section className="why-section section-pad">
               <div className="container split">
+                {/* UPDATED: Owner and wife image */}
                 <img
                   className="split-img"
-                  src={asset('/about-premium.jpg')}
-                  alt="Clean bright interior"
+                  src={asset('/owner-wife-sofa-cleaning.webp')}
+                  alt="Vaishnavi Glass Cleaning Service owners"
                 />
 
                 <div>
@@ -538,9 +555,6 @@ function App() {
                   <span>
                     <small>CALL US</small>
                     <a href={`tel:+91${PHONE}`}>+91 {PHONE}</a>
-                    <a href={`tel:+91${PHONE_SECOND}`}>
-                      +91 {PHONE_SECOND}
-                    </a>
                     <a href={`tel:+91${PHONE_THIRD}`}>
                       +91 {PHONE_THIRD} (Vilas Chavan)
                     </a>
@@ -557,17 +571,6 @@ function App() {
                       rel="noreferrer"
                     >
                       Chat on +91 {PHONE}
-                    </a>
-
-                    <small className="contact-sub-label">
-                      WHATSAPP — NEW NUMBER
-                    </small>
-                    <a
-                      href={WHATSAPP_SECOND}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Chat on +91 {PHONE_SECOND}
                     </a>
 
                     <small className="contact-sub-label">
@@ -593,6 +596,31 @@ function App() {
                       Chh. Sambhajinagar
                     </b>
                   </span>
+                </div>
+
+                {/* HIGH-RISE GLASS CLEANING BANNER */}
+                <div
+                  className="contact-feature-image"
+                  style={{
+                    marginTop: '28px',
+                    width: '100%',
+                    maxWidth: '440px',
+                    borderRadius: '18px',
+                    overflow: 'hidden',
+                    background: '#ffffff',
+                    boxShadow: '0 12px 30px rgba(10, 35, 70, 0.12)'
+                  }}
+                >
+                  <img
+                    src={asset('/contact-high-rise-glass-banner.webp')}
+                    alt="Vaishnavi High-Rise and Facade Glass Cleaning"
+                    style={{
+                      display: 'block',
+                      width: '100%',
+                      height: 'auto',
+                      objectFit: 'contain'
+                    }}
+                  />
                 </div>
               </div>
 
@@ -636,9 +664,6 @@ function App() {
                     value={contactNumber}
                     onChange={e => setContactNumber(e.target.value)}
                   >
-                    <option value={PHONE_SECOND}>
-                      +91 {PHONE_SECOND} (New number)
-                    </option>
                     <option value={PHONE}>
                       +91 {PHONE} (Existing number)
                     </option>
@@ -766,7 +791,7 @@ function App() {
 function BeforeAfterGrid() {
   return (
     <div className="before-after-grid">
-      {beforeAfter.map((item, i) => (
+      {beforeAfter.map(item => (
         <article className="before-after-card" key={item.name}>
           <h3>{item.name}</h3>
 
@@ -796,8 +821,12 @@ function BeforeAfterGrid() {
 function ServiceGrid({ compact = false }: { compact?: boolean }) {
   return (
     <div className="service-grid">
-      {services.slice(0, compact ? 4 : 4).map((s, i) => {
+      {services.map((s, i) => {
         const Icon = s.icon;
+
+        const serviceWhatsApp = `${WHATSAPP.split('?')[0]}?text=${encodeURIComponent(
+          'Hello Vaishnavi, I am interested in ' + s.name + '.'
+        )}`;
 
         return (
           <article className="service-card image-service" key={s.name}>
@@ -814,25 +843,11 @@ function ServiceGrid({ compact = false }: { compact?: boolean }) {
 
               <a
                 className="text-link"
-                href={`https://wa.me/918007947113?text=${encodeURIComponent(
-                  'Hello Vaishnavi, I am interested in ' + s.name + '.'
-                )}`}
+                href={serviceWhatsApp}
                 target="_blank"
                 rel="noreferrer"
               >
                 Enquire on WhatsApp <ArrowRight size={15} />
-              </a>
-
-              <a
-                className="text-link service-second-whatsapp"
-                href={`https://wa.me/917378751692?text=${encodeURIComponent(
-                  'Hello Vaishnavi, I am interested in ' + s.name + '.'
-                )}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Enquire on WhatsApp (+91 7378751692){' '}
-                <ArrowRight size={15} />
               </a>
             </div>
           </article>
